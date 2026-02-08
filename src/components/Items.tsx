@@ -20,7 +20,7 @@ interface Card {
 }
 
 
-const Cards : Card[] = [
+ export const Cards : Card[] = [
   {
   id: 1,
   name : "MIRAD1",
