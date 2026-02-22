@@ -1,0 +1,74 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+
+}
+
+model Card {
+  id            Int       @id @default(autoincrement())
+  name          String    @unique
+  city          String?
+  info          String?
+  price         Float?
+  img           String?     // ✅ Массив строк [img1, img2]
+  sqrt          Int?
+  date          String?
+  creator       String?
+  address       String?
+  title         String?   // ✅ HTML из Word!
+  typeHouse     String?
+  korp          String?
+  hight         String?
+  parking       String?
+  type          String?
+  repair        String?
+  amenities     String?    // ✅ Массив строк
+  termsPurchase String?
+  masterPlan    String?
+  createdAt     DateTime  @default(now())
+
+ apartments    Apartment[]
+
+  @@map("cards")
+}
+
+model Apartment {
+  id                        Int      @id @default(autoincrement())
+  complexId                 Int   
+  complexNumber             Int
+  complexName               String  
+  complexPrice              String? 
+  complexDiscrib            String?
+  complexType               String?
+  complexToilet             String?
+  complexHight              String?
+  complexFinish             String?
+  complexParking            String?
+  comlexBuilding            String?
+  complexSqrt               String?
+  complexFurn               String?
+  complexApart              String?
+  complexRooms              String?
+  complexLvl                String?
+  complexRepair             String?
+  complexView               String?
+  complexAmenities          String?
+  complexBuyRent            String?
+  complexEncumbrance        String?
+  compplexAssignation       String?
+  complexProprietorship     String?
+  complexImg                String?
+  
+
+
+
+  complex      Card     @relation(fields: [complexId], references: [id], onDelete: Cascade)
+
+  @@unique([complexId, complexNumber])  
+  @@map("apartments")
+}

@@ -3,11 +3,14 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Header from './components/Header';
 import Footer from './components/Footer';
+import TextEd from './components/testText';
 
+import HouseBand from './pages/HouseBand';
 import FrontPage from './pages/FrontPage';
 import Catalog from './pages/Catalog';
-import ServicePage from './pages/Services';
 import ContactsPage from './pages/Contacts';
+import {ApartPage} from './pages/ApartPage';
+
 
 
 
@@ -22,8 +25,13 @@ function InnerApp() {
         <Routes>
           <Route path="/" element={<FrontPage />} />
           <Route path="/catalog" element={<Catalog />} />
-          <Route path="/services/:serviceId" element={<ServicePage />} />
           <Route path="/services/kontakty" element={<ContactsPage />} /> 
+          <Route path="/catalog/:name" element={<HouseBand />} />
+          <Route path="/textEd" element={<TextEd/>} />
+          <Route path="/catalog/:name/:apartmentName" element={<ApartPage />} />
+
+
+
         </Routes>
       </main>
 

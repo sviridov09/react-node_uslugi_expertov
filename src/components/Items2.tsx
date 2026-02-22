@@ -1,122 +1,149 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion';
+import { useState, useEffect, useCallback } from 'react';
 import { ChevronRightIcon, ChevronLeftIcon } from '@heroicons/react/24/solid';
-import img1 from '@/assets/object/p1.webp?url'
-import img2 from '@/assets/object/p2.webp?url'
-
-
-
-
+import { useSwipeable } from 'react-swipeable';
+import img1 from '@/assets/object/p1.webp?url';
+import img2 from '@/assets/object/p2.webp?url';
 
 interface Card {
-  id: number,
-  name: string
-  info: string,
-  img: string
+  id: number;
+  name: string;
+  info: string;
+  img: string;
 }
 
-
-const Cards : Card[] = [
+const Cards: Card[] = [
   {
-  id: 1,
-  name : "Бенидикт Ростеславович",
-  info: "Менежер холдинга ПАО Газпром", 
-  img: img1
-  },
-  {
-  id: 2,
-  name : "Виктор Петрович",
-  info: "Рудниковый металлург", 
-  img: img2
+    id: 1,
+    name: "Бенидикт Ростеславович",
+    info: "Менежер холдинга ПАО Газпром", 
+    img: img1
   },
   {
-  id: 3,
-  name : "MIRAD3",
-  info: "стоится", 
-  img: img1
+    id: 2,
+    name: "Виктор Петрович",
+    info: "Рудниковый металлург", 
+    img: img2
   },
   {
-  id: 4,
-  name : "MIRAD4",
-  info: "стоится", 
-  img: img2
+    id: 3,
+    name: "MIRAD3",
+    info: "строится", 
+    img: img1
   },
   {
-  id: 5,
-  name : "MIRAD5",
-  info: "стоится", 
-  img: img1
+    id: 4,
+    name: "MIRAD4",
+    info: "строится", 
+    img: img2
   },
-   {
-  id: 6,
-  name : "MIRAD6",
-  info: "стоится", 
-  img: img2
+  {
+    id: 5,
+    name: "MIRAD5",
+    info: "строится", 
+    img: img1
   },
-]
-
-
-
-
+  {
+    id: 6,
+    name: "MIRAD6",
+    info: "строится", 
+    img: img2
+  },
+];
 
 const Items = () => {
-  const VISIBLE_COUNT = 3;
   const [startIndex, setStartIndex] = useState(0);
-  
-  
-  const visibleCards = Array.from(
-    { length: VISIBLE_COUNT },
-    (_, i) => Cards[(startIndex + i) % Cards.length]
-  );
-  
-  const next = () => {
-    setDirection('right');
-    setStartIndex((index) => (index + 1) % Cards.length);
-  };
-  
-  const prev = () => {
-    setDirection('left');
-    setStartIndex((index) =>
-      (index - 1 + Cards.length) % Cards.length
-    );
-  };
-const [direction, setDirection] = useState<'left' | 'right'>('right');
+  const [visibleCount, setVisibleCount] = useState(1);
+  // const [isTransitioning, setIsTransitioning] = useState(true);
 
-  
+  // Определяем количество видимых карточек
+  useEffect(() => {
+    const handleResize = () => {
+      setVisibleCount(window.innerWidth < 768 ? 1 : 3);
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Удваиваем массив для бесшовного перехода
+  const extendedCards = [...Cards, ...Cards];
+
+  const next = useCallback(() => {
+    setStartIndex((prev) => {
+      // Если дошли до конца основного списка, прыгаем в начало (индекс 0)
+      if (prev >= Cards.length - 1) {
+        return 0;
+      }
+      return prev + 1;
+    });
+  }, []);
+
+  const prev = useCallback(() => {
+    setStartIndex((prev) => {
+      if (prev <= 0) {
+        return Cards.length - 1;
+      }
+      return prev - 1;
+    });
+  }, []);
+
+  const handlers = useSwipeable({
+    onSwipedLeft: () => next(),
+    onSwipedRight: () => prev(),
+  });
+
+  // Расчет смещения в процентах
+  // Каждая карточка занимает 100% / visibleCount
+  const offset = startIndex * (100 / visibleCount);
+
   return (
-
-    <div className=' flex h-[50vh] flex-row gap-5'>
-      <button onClick={next}  className='absolute right-32 top-1/2 -translate-y-1/2 border shadow-2xl rounded-full p-5 hover:bg-[#f5c161] transition-colors duration-500 hover:text-white active:scale-110'><ChevronRightIcon className="w-6 h-6" /></button>
-      <button onClick={prev} className='absolute left-32 top-1/2 -translate-y-1/2 border shadow-2xl rounded-full p-5 hover:bg-[#f5c161] transition-colors duration-500 hover:text-white active:scale-110'> <ChevronLeftIcon className="w-6 h-6" /></button>
-       <AnimatePresence mode="wait">
-        <motion.div
-            key={startIndex}
-            initial={{
-              opacity: 0,
-              x: direction === 'right' ? 80 : -80
-            }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{
-              opacity: 0,
-              x: direction === 'right' ? -80 : 80
-            }}
-            transition={{ duration: 0.5 }}
-            className="flex w-full gap-5"
+    <div className=" w-full overflow-hidden h-[55vh] px-4">
+      <div
+        {...handlers}
+        style={{ 
+          transform: `translateX(-${offset}%)`,
+          transition: 'transform 500ms ease-in-out'
+        }}
+        className="flex h-full"
+      >
+        {extendedCards.map((card, idx) => (
+          <div
+            key={idx}
+            style={{ flex: `0 0 ${100 / visibleCount}%` }}
+            className="h-full px-2" // Заменяем gap на padding для точности расчета
           >
-      { visibleCards.map((card) => (
-        <div key={card.id} 
-        className='flex flex-col h-full w-[calc(33%_-_20px)]'>
-        <div className=' flex bg-[#f5c161] h-full flex-col justify-center items-center gap-y-2 rounded-3xl overflow-hidden'>
-          <img className='w-full h-full object-top object-cover' src={card.img} alt="" />
-        </div>
-        <div className='grid grid-cols-1 px-5 pt-4 '>
-          <div className='font-evolventaBold'>{card.name}</div>
-          <div className='text-[#646464] text-[0.9em]'>{card.info}</div>
-        </div>
+            <div className="flex flex-col h-full w-full">
+              <div className="relative flex-grow bg-[#f5c161] rounded-3xl overflow-hidden cursor-pointer hover:scale-[1.02] transition-transform duration-500">
+                <img 
+                  className="absolute inset-0 w-full h-full object-cover" 
+                  src={card.img} 
+                  alt={card.name} 
+                />
+              </div>
+              <div className="flex-shrink-0 py-4">
+                <div className="font-bold text-lg">{card.name}</div>
+                <div className="text-[#646464] text-sm">{card.info}</div>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
-    ))}
-      </motion.div>
-      </AnimatePresence>
+
+      {/* Кнопки навигации */}
+      <div className="hidden md:block">
+        <button
+          onClick={prev}
+          className="absolute left-32 top-1/2 -translate-y-1/2 z-20 bg-white border rounded-full p-3 shadow-lg hover:bg-[#f5c161] transition-colors"
+        >
+          <ChevronLeftIcon className="w-6 h-6" />
+        </button>
+        <button
+          onClick={next}
+          className="absolute right-32 top-1/2 -translate-y-1/2 z-20 bg-white border rounded-full p-3 shadow-lg hover:bg-[#f5c161] transition-colors"
+        >
+          <ChevronRightIcon className="w-6 h-6" />
+        </button>
+      </div>
     </div>
   );
 };

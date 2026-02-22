@@ -37,7 +37,7 @@ const Header = forwardRef<HTMLElement>((_, ref) => {
     <header
     ref={ref}
     className={`
-      fixed top-0 w-full z-50   transition-colors duration-300
+      fixed top-0 w-full z-40   transition-colors duration-300
       ${isWhite ? 'bg-transparent text-white' : 'bg-white text-black'}
     `}
   >

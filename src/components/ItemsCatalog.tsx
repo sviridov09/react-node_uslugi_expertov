@@ -12,11 +12,11 @@ type Dropdown =
   | "address"
   | null;
 
-  interface AddressInputProps {
-  value?: string;
-  onChange?: (value: string) => void;
-  placeholder?: string;
-}
+//   interface AddressInputProps {
+//   value?: string;
+//   onChange?: (value: string) => void;
+//   placeholder?: string;
+// }
 
 const options: Option[] = [
   { label: "Первая опция", value: "one" },
@@ -122,7 +122,7 @@ const [addressInput, setAddressInput] = useState("");
   };
 
   return (
-    <div className="relative gap-x-5 flex flex-row w-full">
+    <div className="relative gap-x-5 flex flex-row w-full z-50">
       {/* ===== Первый селект ===== */}
       <div className="flexe w-1/5">
         <button
@@ -163,7 +163,7 @@ const [addressInput, setAddressInput] = useState("");
       </div>
 
       {/* ===== Второй селект с чекбоксами ===== */}
-      <div className="flex w-1/5">
+      <div className="flex w-1/5 z-50">
         <button
           type="button"
           onClick={() => setActiveDropdown (activeDropdown === "checkbox" ? null : "checkbox") }

@@ -1,7 +1,7 @@
 // import React from "react";
 // import main from '@/assets/images/qq.jpg';
 
-import Items from '@/components/Items';
+import Items from '@/components/ItemsAnimate';
 import Items2 from '@/components/Items2';
 
 // import Spec from '@/components/Spec';
@@ -25,6 +25,7 @@ import apt1 from '@/assets/object/category-card.webp?url';
 import apt2 from '@/assets/object/category-card2.webp?url';
 import apt3 from '@/assets/object/category-card3.webp?url';
 import apt4 from '@/assets/object/category-card4.webp?url';
+import { useNavigate } from 'react-router-dom';
 
 
 
@@ -40,6 +41,8 @@ import apt4 from '@/assets/object/category-card4.webp?url';
 
 
 const FrontPage = () => {
+  const navigate = useNavigate();
+
    const [Active, setActive] = useState<string | null>('buy');
    const { ref, inView } = useInView({  threshold: 0.5 });
     const [offsetY, setOffsetY] = useState(0);
@@ -100,8 +103,10 @@ const [isModalOpen, setIsModalOpen] = useState(false);
 
       <section className=" md:px-60 text-black py-10 gap-20   flex flex-col relative    z-30  w-full overflow-y-hidden">
        <h1 className='font-evolventaBold text-[3em]'>🔥Горячие предложения</h1>
-        <Items  />
-        <button className='bg-[#f2f4f7] mx-auto font-evolventaBold text-center rounded-full px-8 py-4 hover:bg-[#b4b5b8] transition-colors active:scale-105 duration-500 '>Подробнее</button>
+        <Items/>
+        <button
+        onClick={() => navigate('/catalog')}
+         className='bg-[#f2f4f7] mx-auto font-evolventaBold text-center rounded-full px-8 py-4 hover:bg-[#b4b5b8] transition-colors active:scale-105 duration-500 '>Подробнее</button>
       </section>
 
         <section className='md:px-60 text-black my-10 z-30 h-[50vh] '>
@@ -111,6 +116,8 @@ const [isModalOpen, setIsModalOpen] = useState(false);
                 <p className='text-wrap font-evolventaBold text-[2em] py-2 whitespace-pre-line'> {"Каталог\nнедвижимости"}</p>
                 <p className='font-evolventa text-[1em] py-4'>PDF-каталог с лучшими предложениями по недвижимости от DDA Real Estate</p>
                 <button
+                
+
                   className='bg-[#000000] w-1/2 my-5 active:scale-105 font-evolventaBold rounded-full px-6 py-4 hover:bg-[#e8a429] hover:text-black transition-colors duration-500 text-white text-[1em]'>Подробнее
                 </button>
               </div>
