@@ -28,9 +28,11 @@ const Items = () => {
       navigate(`/catalog/${transliterate(name)}`);
     };
   // const VISIBLE_COUNT = 3;
-  const { data: Cards = [] } = useCardsData();  
-  const [startIndex, setStartIndex] = useState(0);
+    const { data: Cards = [] } = useCardsData();  
+    const [startIndex, setStartIndex] = useState(0);
     const [visibleCount, setVisibleCount] = useState(1);
+    
+    
     // const [isTransitioning, setIsTransitioning] = useState(true);
 
      const getImages = (cardImg: string | string[] | null): string[] => {

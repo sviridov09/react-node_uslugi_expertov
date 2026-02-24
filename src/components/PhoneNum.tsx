@@ -17,7 +17,13 @@ export default function CountrySelect() {
   return (
     
     <Autocomplete
-      sx={{ width: 300 }}
+      sx={{ 
+        width: { xs: '100%', sm: 400 },
+        maxWidth: 400,
+        '& .MuiAutocomplete-paper': {
+          width: '100%', 
+        }
+      }}
       options={countries}
       filterOptions={filterOptions}
 
@@ -91,7 +97,7 @@ export default function CountrySelect() {
       renderInput={(params) => (
         <TextField
           {...params}
-          label="Phone"
+          label="Номер телефона"
           inputProps={{
             ...params.inputProps,
             autoComplete: 'off',

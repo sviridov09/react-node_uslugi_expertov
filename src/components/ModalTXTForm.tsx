@@ -92,8 +92,9 @@ const ProblemModal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-      <div className="bg-white/90 backdrop-blur-xl rounded-2xl p-8 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-white/20">
+    <div onClick={onClose} className="fixed  inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+      <div onClick={(e) => e.stopPropagation()}  className="bg-white/90 backdrop-blur-xl rounded-2xl p-8 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-white/20">
+        
         <div className="flex justify-between items-center mb-6">
          
         </div>
@@ -101,6 +102,7 @@ const ProblemModal: React.FC<ModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* ИМЯ */}
           <div>
+            <p className='text-black pb-3'>Укажите ваш телефон или почту и мы отправим вам каталог</p>
             <label className="block text-sm font-medium text-gray-700 mb-2">Имя *</label>
             <input name="name" value={formData.name} onChange={handleChange} disabled={isLoading}
               className="w-full px-4 py-3 border border-gray-300 bg-[#bebebe] text-black rounded-xl placeholder:text-gray-600 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all disabled:bg-gray-100"

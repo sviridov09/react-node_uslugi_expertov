@@ -37,7 +37,9 @@ router.get('/', async (req, res) => {
       termsPurchase: parseField(card.termsPurchase),
       apartments: card.apartments.map(ap => ({
         ...ap,
-        complexImg: parseField(ap.complexImg) // вот это добавляем
+        complexImg: parseField(ap.complexImg),
+        complexAmenities: parseField(ap.complexAmenities)
+         // вот это добавляем
       }))
     }));
     
@@ -62,7 +64,8 @@ router.get('/:name', async (req, res) => {
       termsPurchase: parseField(card.termsPurchase),
       apartments: card.apartments.map(ap => ({
         ...ap,
-        complexImg: parseField(ap.complexImg)
+        complexImg: parseField(ap.complexImg),
+        complexAmenities: parseField(ap.complexAmenities)
       }))
     };
     

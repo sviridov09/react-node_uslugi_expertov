@@ -1,8 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import { ChevronRightIcon, ChevronLeftIcon } from '@heroicons/react/24/solid';
 import { useSwipeable } from 'react-swipeable';
-import img1 from '@/assets/object/p1.webp?url';
-import img2 from '@/assets/object/p2.webp?url';
+import img1 from '@/assets/workers/p1.webp?url';
+import img2 from '@/assets/workers/p2.webp?url';
+import img3 from '@/assets/workers/p3.webp?url';
+import img4 from '@/assets/workers/p4.webp?url';
+import img5 from '@/assets/workers/p5.webp?url';
 
 interface Card {
   id: number;
@@ -14,33 +17,33 @@ interface Card {
 const Cards: Card[] = [
   {
     id: 1,
-    name: "Бенидикт Ростеславович",
-    info: "Менежер холдинга ПАО Газпром", 
+    name: "Абрамов Роман Николаевич",
+    info: "Риэлтор", 
     img: img1
   },
   {
     id: 2,
-    name: "Виктор Петрович",
-    info: "Рудниковый металлург", 
+    name: "Лозовая Татьяна Викторовна",
+    info: "Специалист по новостройкам и загородной недвижимости", 
     img: img2
   },
   {
     id: 3,
-    name: "MIRAD3",
-    info: "строится", 
-    img: img1
+    name: "Силкина Наталья Васильевна",
+    info: "Риэлтор", 
+    img: img3
   },
   {
     id: 4,
-    name: "MIRAD4",
-    info: "строится", 
-    img: img2
+    name: "Чеканюк Сергей Викторович",
+    info:`Руководитель филиала "Московский"`, 
+    img: img4
   },
   {
     id: 5,
-    name: "MIRAD5",
-    info: "строится", 
-    img: img1
+    name: "Горшкова Ирина Олеговна",
+    info: "Оценщик недвижимости", 
+    img: img5
   },
   {
     id: 6,
@@ -66,17 +69,17 @@ const Items = () => {
   }, []);
 
   // Удваиваем массив для бесшовного перехода
-  const extendedCards = [...Cards, ...Cards];
+  // const extendedCards = [...Cards, ...Cards];
 
   const next = useCallback(() => {
     setStartIndex((prev) => {
       // Если дошли до конца основного списка, прыгаем в начало (индекс 0)
-      if (prev >= Cards.length - 1) {
+      if (prev >= Cards.length - visibleCount) {
         return 0;
       }
       return prev + 1;
     });
-  }, []);
+  }, [Cards.length, visibleCount]);
 
   const prev = useCallback(() => {
     setStartIndex((prev) => {
@@ -106,7 +109,7 @@ const Items = () => {
         }}
         className="flex h-full"
       >
-        {extendedCards.map((card, idx) => (
+        {Cards.map((card, idx) => (
           <div
             key={idx}
             style={{ flex: `0 0 ${100 / visibleCount}%` }}
@@ -115,7 +118,7 @@ const Items = () => {
             <div className="flex flex-col h-full w-full">
               <div className="relative flex-grow bg-[#f5c161] rounded-3xl overflow-hidden cursor-pointer hover:scale-[1.02] transition-transform duration-500">
                 <img 
-                  className="absolute inset-0 w-full h-full object-cover" 
+                  className="absolute inset-0 w-full h-full object-cover object-top" 
                   src={card.img} 
                   alt={card.name} 
                 />

@@ -39,7 +39,7 @@ const HouseBand = () => {
   return (
     <div className='flex w-full flex-col'>
       {/* СЕКЦИЯ СЛАЙДЕРА */}
-      <section className="relative w-full h-[75vh] md:h-[80vh]">
+      <section className="relative w-full h-[75vh] bg-black md:h-[80vh]">
         <ImageSlider images={images} alt={card.name} />
       </section>
 
@@ -73,7 +73,7 @@ const HouseBand = () => {
           </div>
         </div>
         <div className='relative flex flex-col w-full z-20 bg-white px-10 md:px-60 border-t-2 border-[#c5c5c594] py-10'>
-          <h1>Description</h1>
+          <h1>Описание</h1>
           <div className='md:w-3/5 py-10'>
             <div className="prose prose-sm  
                           [&_h1]:mb-4 [&_h1]:mt-3 [&_h1]:text-base [&_h1]:font-normal 
@@ -174,12 +174,6 @@ const HouseBand = () => {
                   <p>  {card.amenities?.join('\n')}</p>
                 </div>
               </div>
-
-
-
-
-              
-
             </div>
 
         </div>
@@ -190,7 +184,7 @@ const HouseBand = () => {
 
       {apartments.length > 0 &&  (
         
-        <section className='relative flex flex-col w-full z-20 rounded-3xl -mt-5 md:px-60'> 
+        <section className='relative flex flex-col w-full z-20 rounded-3xl pb-10 md:px-60'> 
         <div className='flex flex-row justify-between w-2/3 py-10'>
           <h2>{ apartments.length} { apartments.length > 2 ? 'объектов' : 'объект'} в этом комплексе</h2>
           <button className='px-5 py-2 rounded-full bg-[#f2f4f7] hover:bg-[#acacac] transition-colors duration-300 hover:text-white active:scale-110'>Смотреть все</button>

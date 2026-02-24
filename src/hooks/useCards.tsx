@@ -46,7 +46,7 @@ interface Apartment {
   complexLvl?:string;
   complexRepair?:string;
   complexView?:string;
-  complexAmenities?:string;
+  complexAmenities?:string[];
   complexBuyRent?:string;
   complexEncumbrance?:string;
   compplexAssignation?:string;

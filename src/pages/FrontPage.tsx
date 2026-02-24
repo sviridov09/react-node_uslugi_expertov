@@ -11,16 +11,18 @@ import CountUp from 'react-countup';
 import { useInView } from 'react-intersection-observer';
 import YandexReviewsIframe from '@/components/Reviews';
 import SplitText from '@/components/SplitText';
+import { AnimatePresence, motion } from "framer-motion";
 // import FadeContent from '@/components/FadeContent'
 // import Magnet from '@/components/Magnet'
 // import Back from '@/assets/images/image97.svg?url';
 // import Back2 from '@/assets/images/image5.svg?url';
-import titleVideo from '@/assets/videos/title-banner.mp4?url';
-import BuyType from '@/components/BuyType';
-import RentType from '@/components/RentType';
+import titleVideo from '@/assets/videos/Uslugi.webm?url';
+// import BuyType from '@/components/BuyType';
+// import RentType from '@/components/RentType';
 import SellType from '@/components/SellType';
 import RentTypeLast from '@/components/RentTypeLast';
-import cat from '@/assets/images/index-banner.webp?url';
+import cat from '@/assets/images/heven.webp?url';
+import cat2 from '@/assets/images/ryaz.webp?url';
 import apt1 from '@/assets/object/category-card.webp?url';
 import apt2 from '@/assets/object/category-card2.webp?url';
 import apt3 from '@/assets/object/category-card3.webp?url';
@@ -43,7 +45,8 @@ import { useNavigate } from 'react-router-dom';
 const FrontPage = () => {
   const navigate = useNavigate();
 
-   const [Active, setActive] = useState<string | null>('buy');
+   const [Active, setActive] = useState<string | null>('sell');
+   const [direction, setDirection] = useState(-1);
    const { ref, inView } = useInView({  threshold: 0.5 });
     const [offsetY, setOffsetY] = useState(0);
     offsetY
@@ -53,7 +56,7 @@ const FrontPage = () => {
       window.addEventListener('scroll', handleScroll);
       return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
 
   
@@ -66,28 +69,41 @@ const [isModalOpen, setIsModalOpen] = useState(false);
         <div className='w-full items-start gap-y-5 flex flex-col py-40 z-30'>
           
           <h1 className=" relative font-evolventaBold md:text-[42px] md:w-[60%] text-[24px] rounded-xl  p-1 leading-[100%] tracking-[0] text-white">
-            <SplitText type="words"  textAlign="left" className="inline-block" text="Полный спектр юридических, риелторских&nbsp;и оценочных услуг"/>
+            <SplitText delay={30} type="words"  textAlign="left" className="inline-block" text=" Поиск и подбор недвижимости для жизни и инвестиций &nbsp;в Рязани"/>
           </h1>
           <div className='flex flex-row gap-x-3 '>
-            <button onClick={() => setActive('buy') }  className={ `transition-all duration-500 px-4 py-1 rounded-full ${Active === 'buy' ? 'bg-[#ffffff] text-black' : 'bg-[#00000063]'}`}>Купить</button>
-            <button onClick={() => setActive('rent1') } className={ `transition-all duration-500 px-4 py-1 rounded-full ${Active === 'rent1' ? 'bg-[#ffffff] text-black' : 'bg-[#00000063]'}`}>Сять</button>
-            <button onClick={() => setActive('sell') } className={ `transition-all duration-500 px-4 py-1 rounded-full ${Active === 'sell' ? 'bg-[#ffffff] text-black' : 'bg-[#00000063]'}`}>Продать</button>
-            <button onClick={() => setActive('rent2') } className={ `transition-all duration-500 px-4 py-1 rounded-full ${Active === 'rent2' ? 'bg-[#ffffff] text-black' : 'bg-[#00000063]'}`}>Сдать</button>
+            {/* <button onClick={() => setActive('buy') }  className={ `transition-all duration-500 px-4 py-1 rounded-full ${Active === 'buy' ? 'bg-[#ffffff] text-black' : 'bg-[#00000063]'}`}>Купить</button>
+            <button onClick={() => setActive('rent1') } className={ `transition-all duration-500 px-4 py-1 rounded-full ${Active === 'rent1' ? 'bg-[#ffffff] text-black' : 'bg-[#00000063]'}`}>Сять</button> */}
+            <button onClick={() => {setDirection(-1); setActive('sell'); } } className={ `transition-all duration-500 px-4 py-1 rounded-full ${Active === 'sell' ? 'bg-[#ffffff] text-black' : 'bg-[#00000063]'}`}>Продать</button>
+            <button onClick={() => {setDirection(1); setActive('rent2');} } className={ `transition-all duration-500 px-4 py-1 rounded-full ${Active === 'rent2' ? 'bg-[#ffffff] text-black' : 'bg-[#00000063]'}`}>Купить</button>
           </div>
-          {Active === 'buy' && 
+          {/* {Active === 'buy' && 
           <BuyType/>}
           {Active === 'rent1' && 
-          <RentType/>}
+          <RentType/>} */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              className="w-full flex-shrink-0"
+              key={Active}
+              initial={{ x: direction * 600, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: direction * 500, opacity: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+
           {Active === 'sell' && 
           <SellType/>}
           {Active === 'rent2' && 
           <RentTypeLast/>}
+            </motion.div>
+          </AnimatePresence>
         </div>
         
       </section>
       
       <Modal 
               isOpen={isModalOpen}
+              hideDescription
               onClose={() => setIsModalOpen(false)}
               source="с главной страницы"
               pageTitle="Заявка с главной страницы"
@@ -101,7 +117,7 @@ const [isModalOpen, setIsModalOpen] = useState(false);
       </section> */}
       
 
-      <section className=" md:px-60 text-black py-10 gap-20   flex flex-col relative    z-30  w-full overflow-y-hidden">
+      <section className=" md:px-60 text-black py-10 md:gap-20   flex flex-col relative    z-30  w-full overflow-y-hidden">
        <h1 className='font-evolventaBold text-[3em]'>🔥Горячие предложения</h1>
         <Items/>
         <button
@@ -109,16 +125,18 @@ const [isModalOpen, setIsModalOpen] = useState(false);
          className='bg-[#f2f4f7] mx-auto font-evolventaBold text-center rounded-full px-8 py-4 hover:bg-[#b4b5b8] transition-colors active:scale-105 duration-500 '>Подробнее</button>
       </section>
 
-        <section className='md:px-60 text-black my-10 z-30 h-[50vh] '>
+        <section className='md:px-60 text-black my-10 z-30 md:h-[50vh] '>
           <div className='flex flex-col relative rounded-3xl overflow-hidden w-full  '>
             <img className='absolute object-cover w-full h-full z-10' src={cat} alt="" />
-              <div className='flex flex-col p-6 bg-white rounded-3xl m-8 z-30 w-1/3'>
+            <img className='absolute object-cover md:w-1/6 right-48 rounded-3xl rotate-12 h-full z-10' src={cat2} alt="" />
+              <div className='flex flex-col p-6 bg-white rounded-3xl m-8 z-30 md:w-1/3'>
                 <p className='text-wrap font-evolventaBold text-[2em] py-2 whitespace-pre-line'> {"Каталог\nнедвижимости"}</p>
                 <p className='font-evolventa text-[1em] py-4'>PDF-каталог с лучшими предложениями по недвижимости от DDA Real Estate</p>
                 <button
+                 onClick={() => setIsModalOpen(true)}
                 
 
-                  className='bg-[#000000] w-1/2 my-5 active:scale-105 font-evolventaBold rounded-full px-6 py-4 hover:bg-[#e8a429] hover:text-black transition-colors duration-500 text-white text-[1em]'>Подробнее
+                  className='bg-[#000000] md:w-1/2 my-5 active:scale-105 font-evolventaBold rounded-full px-6 py-4 hover:bg-[#e8a429] hover:text-black transition-colors duration-500 text-white text-[1em]'>Заказать каталог
                 </button>
               </div>
           </div>
@@ -130,54 +148,54 @@ const [isModalOpen, setIsModalOpen] = useState(false);
           <div className="group relative h-full flex flex-col overflow-hidden rounded-3xl ">
             <img src={apt1} alt="" className="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 z-20 bg-white/30 backdrop-blur-md opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            <div className="relative z-30 h-full w-1/2 flex flex-col justify-between p-8">
+            <div className="relative z-30 h-full md:w-1/2 flex flex-col justify-between p-8">
               <p className="text-white text-[2em] font-evolventaBold">Старты продаж</p>
-              <button className="w-1/2 rounded-full border border-white px-4 py-2 text-[0.8em] text-white font-evolventaBold transition-all duration-500 hover:bg-white hover:text-black active:scale-105">Подробнее</button>
+              <button  onClick={() => navigate('/catalog')} className="md:w-1/2 rounded-full border border-white px-4 py-2 text-[0.8em] text-white font-evolventaBold transition-all duration-500 hover:bg-white hover:text-black active:scale-105">Подробнее</button>
             </div>
         </div>
 
           <div className="group relative h-full flex flex-col overflow-hidden rounded-3xl ">
             <img src={apt2} alt="" className="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 z-20 bg-white/30 backdrop-blur-md opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            <div className="relative z-30 h-full w-1/2 flex flex-col justify-between p-8">
+            <div className="relative z-30 h-full md:w-1/2 flex flex-col justify-between p-8">
               <p className="text-white text-[2em] font-evolventaBold">Купим квартиру, апартаменты</p>
-              <button className="w-1/2 rounded-full border border-white px-4 py-2 text-[0.8em] text-white font-evolventaBold transition-all duration-500 hover:bg-white hover:text-black active:scale-105">Подробнее</button>
+              <button  onClick={() => navigate('/catalog')} className="md:w-1/2 rounded-full border border-white px-4 py-2 text-[0.8em] text-white font-evolventaBold transition-all duration-500 hover:bg-white hover:text-black active:scale-105">Подробнее</button>
             </div>
         </div>
           <div className="group relative h-full flex flex-col overflow-hidden rounded-3xl ">
             <img src={apt3} alt="" className="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 z-20 bg-white/30 backdrop-blur-md opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            <div className="relative z-30 h-full w-1/2 flex flex-col justify-between p-8">
+            <div className="relative z-30 h-full md:w-1/2 flex flex-col justify-between p-8">
               <p className="text-white text-[2em] font-evolventaBold">Виллы коттеджи и танхаусы</p>
-              <button className="w-1/2 rounded-full border border-white px-4 py-2 text-[0.8em] text-white font-evolventaBold transition-all duration-500 hover:bg-white hover:text-black active:scale-105">Подробнее</button>
+              <button  onClick={() => navigate('/catalog')} className="md:w-1/2 rounded-full border border-white px-4 py-2 text-[0.8em] text-white font-evolventaBold transition-all duration-500 hover:bg-white hover:text-black active:scale-105">Подробнее</button>
             </div>
         </div>
           <div className="group relative h-full flex flex-col overflow-hidden rounded-3xl ">
             <img src={apt4} alt="" className="absolute inset-0 z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 z-20 bg-white/30 backdrop-blur-md opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            <div className="relative z-30 h-full w-1/2 flex flex-col justify-between p-8">
+            <div className="relative z-30 h-full md:w-1/2 flex flex-col justify-between p-8">
               <p className="text-white text-[2em] font-evolventaBold">Коммерческая недвижимость</p>
-              <button className="w-1/2 rounded-full border border-white px-4 py-2 text-[0.8em] text-white font-evolventaBold transition-all duration-500 hover:bg-white hover:text-black active:scale-105">Подробнее</button>
+              <button  onClick={() => navigate('/catalog')} className="md:w-1/2 rounded-full border border-white px-4 py-2 text-[0.8em] text-white font-evolventaBold transition-all duration-500 hover:bg-white hover:text-black active:scale-105">Подробнее</button>
             </div>
         </div>
         </section>
 
 
 
-        <section className='md:px-60 w-full flex flex-col py-20 gap-y-10'>
-          <h1 className='text-black font-evolventaBold text-[3em]'>DDA Real Estate — международное агентство недвижимости</h1>
+        <section className='md:px-60 w-full flex flex-col px-5 py-20 gap-y-10'>
+          <h1 className='text-black font-evolventaBold text-[2rem] md:text-[3rem]'>"Услуги экспертов" — международное агентство недвижимости</h1>
           <div className='grid md:grid-cols-3 gap-5 w-full'>
             <div className='flex flex-col bg-[#f2f4f7] p-4 rounded-2xl gap-y-5'>
-              <p className='text-black text-[2em] font-evolventaBold w-[90%]'>18 лет на рынке недвижимости</p>
+              <p className='text-black text-[2em] font-evolventaBold w-[90%]'>15 лет на рынке недвижимости</p>
               <p className='text-[#555555] text-[1em]'>Сотрудники с юридическим опытом и квалификацией уже помогли тысячам довольных Клиентов</p>
             </div>
             <div className='flex flex-col bg-[#f2f4f7] p-4 rounded-2xl gap-y-5'>
               <p className='text-black text-[2em] font-evolventaBold w-[90%]'>3 000+ сотрудников в 400 офисах по миру</p>
-              <p className='text-[#555555] text-[1em]'>Работаем в России, Турции, ОАЭ, Таиланде и других странах мира</p>
+              <p className='text-[#555555] text-[1em]'>Работаем по всем городам России и странам СНГ</p>
             </div>
             <div className='flex flex-col bg-[#f2f4f7] p-4 rounded-2xl gap-y-5'>
-              <p className='text-black text-[2em] font-evolventaBold w-[90%]'>Узнайте больше о DDA Real Estate</p>
-              <p className='text-[#555555] text-[1em]'>Прочитайте, что о нас пишут Forbes и другие издания</p>
+              <p className='text-black text-[2em] font-evolventaBold w-[90%]'>Узнайте больше о "Услуги экспертов"</p>
+              <p className='text-[#555555] text-[1em]'>Прочитайте отзывы о нас</p>
             </div>
             <div className='flex flex-col bg-[#f2f4f7] p-4 rounded-2xl gap-y-5'>
               <p className='text-black text-[2em] font-evolventaBold w-[90%]'>Индивидуальная работа</p>
@@ -188,14 +206,14 @@ const [isModalOpen, setIsModalOpen] = useState(false);
               <p className='text-[#555555] text-[1em]'>Встречаем лично в аэропорту на люксовых автомобилях. Организовываем просмотры и помогаем с оформлением</p>
             </div>
             <div className='flex flex-col bg-[#f2f4f7] p-4 rounded-2xl gap-y-5'>
-              <p className='text-black text-[2em] font-evolventaBold w-[90%]'>Оценка на основании отзывов с Google Maps</p>
-              <p className='text-[#555555] text-[1em]'>1 071 отзыв · 3 165 оценок</p>
+              <p className='text-black text-[2em] font-evolventaBold w-[90%]'>Оценка на основании отзывов с Яндекса</p>
+              <p className='text-[#555555] text-[1em]'>234 отзывов · 3 165 оценок</p>
             </div>
           </div>
         </section>
 
-        <section className='md:px-60 text-black py-10 gap-20   flex flex-col relative    z-30  w-full overflow-y-hidden'>
-          <h1 className='text-black font-evolventaBold text-[2em]'>Наша команда в ОАЭ</h1>
+        <section className='md:px-60 text-black py-10 gap-20   flex flex-col relative px-5 z-30  w-full overflow-y-hidden'>
+          <h1 className='text-black font-evolventaBold text-[2em]'>Наша команда</h1>
           <Items2 />
           
 
