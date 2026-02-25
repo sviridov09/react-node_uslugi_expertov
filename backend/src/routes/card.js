@@ -95,6 +95,22 @@ router.patch('/:id', async (req, res) => {
   }
 });
 
+router.patch('/apartments/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { complexDiscrib } = req.body;
+    
+    const updatedApartment = await prisma.apartment.update({
+      where: { id: Number(id) },
+      data: { complexDiscrib: complexDiscrib || null }
+    });
+    
+    res.json({ success: true, apartment: updatedApartment });
+  } catch (error) {
+    console.error('PATCH apartment error:', error);
+    res.status(500).json({ error: 'Ошибка обновления квартиры' });
+  }
+});
 
 
 module.exports = router;

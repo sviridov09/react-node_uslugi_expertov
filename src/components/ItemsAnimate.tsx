@@ -39,9 +39,9 @@ const Items = () => {
         if (!cardImg) return ['/placeholder.jpg'];
         
         if (Array.isArray(cardImg)) {
-          return cardImg.map(img => `/src/assets/object/${img}`);
+          return cardImg.map(img => `/object/${img}`);
         }
-        return [`/src/assets/object/${cardImg}`];
+        return [`/object/${cardImg}`];
       };
   
     // Определяем количество видимых карточек

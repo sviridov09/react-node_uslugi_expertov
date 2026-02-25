@@ -30,11 +30,11 @@ const CatalogCards = () => {
     
     // API вернул ["img1.webp", "img2.webp"] — добавляем префикс!
     if (Array.isArray(card.img)) {
-      return card.img.map(img => `/src/assets/object/${img}`);
+      return card.img.map(img => `/object/${img}`);
     }
     
     // Если строка
-    return [`/src/assets/object/${card.img}`];
+    return [`/object/${card.img}`];
   };
 
 const goToCard = (name : string) => {

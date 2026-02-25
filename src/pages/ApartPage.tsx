@@ -10,6 +10,7 @@ import NumCode from '@/components/PhoneNum'
 import TextField from '@mui/material/TextField';
 
 
+
 import { 
    KeyIcon, Square3Stack3DIcon, ViewColumnsIcon, PhotoIcon, PhoneIcon,
   HomeModernIcon, TvIcon, PuzzlePieceIcon, ArrowsPointingOutIcon, 
@@ -23,6 +24,14 @@ export const ApartPage = () => {
   const { name, apartmentName } = useParams<{ name: string; apartmentName: string; }>();
   const { data: Cards = [] } = useCardsData();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [showModal, setShowModal] = useState(false);
+
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
 
   const card = Cards.find(c => transliterate(c.name) === name);
@@ -40,6 +49,7 @@ export const ApartPage = () => {
     document.body.style.overflow = "auto";
   };
 }, [activeIndex]);
+
 
 
 const nextImage = () => {
@@ -65,9 +75,9 @@ if (!card) return <div>Комплекс не найден</div>;
 if (!apartment) return <div>Квартира не найдена</div>;
   
   const images = Array.isArray(apartment.complexImg)
-    ? apartment.complexImg.map(i => `/src/assets/apartImg/${i}`)
+    ? apartment.complexImg.map(i => `/object/${i}`)
     : apartment.complexImg 
-      ? [`/src/assets/apartImg/${apartment.complexImg}`]
+      ? [`/object/${apartment.complexImg}`]
       : ['/placeholder.jpg'];
 
       
@@ -83,16 +93,21 @@ if (!apartment) return <div>Квартира не найдена</div>;
 
   return (
     <>
-    <section className="relative flex flex-row gap-x-10 w-full z-20 bg-white px-10 md:px-60 border-t-2 border-[#c5c5c594] py-24">
-      
-      <div className="md:w-3/5 flex flex-col">
-       <div className="flex flex-row justify-between"> 
+    <section className=" flex flex-row justify-center md:justify-normal gap-x-10 w-full z-20 bg-white px-10 items-start md:px-60 border-t-2 border-[#c5c5c594] py-24">
+      <div className="md:w-3/5 flex flex-col relative">
+       <div className="flex flex-row justify-between "> 
+      {isMobile && (
+        <button onClick={() => setShowModal(true)} className="fixed md:hidden bottom-16 left-1/2 -translate-x-1/2 
+                   bg-black text-white px-8 py-4 
+                   rounded-full shadow-xl z-50 hover:scale-110 transition-all font-evolventaBold active:scale-90">Оставить заявку</button>
+      )}
           <p className="font-evolventaBold md:text-[2.5rem] text-[2rem]">
             {apartment.complexRooms}-к квартира, {apartment.complexSqrt} м<sup>2</sup> в <br />
             <Link to={`/catalog/${transliterate(card.name)}`} className="text-[#f5c161] hover:text-[#f8a917] ml-2">
               {card.name}
             </Link>
-          </p> <div className="relative inline-flex">
+          </p> 
+          <div className="relative inline-flex overflow-hidden">
           <button onClick={handleShare} className="hover:bg-[#f5c161] hover:text-white cursor-pointer rounded-full w-14 h-14 items-center active:bg-[#f8a917] active:scale-110 transition-transform p-3"><ShareIcon className=" hover:scale-125 transition-all" /></button>
           <div
             className={`absolute w-max -top-10 left-1/2 -translate-x-1/2 
@@ -105,7 +120,7 @@ if (!apartment) return <div>Квартира не найдена</div>;
           </div>
         </div>
 
-        <div className="w-full  py-10 mt-8 flex flex-col">
+        <div className="w-full  py-10 mt-8 flex flex-col ">
          <div className="h-[55vh]"> <ImageSlider images={images} alt={apartment.complexName} /></div>
 
           {images && images.length > 1 && (
@@ -116,7 +131,7 @@ if (!apartment) return <div>Квартира не найдена</div>;
                   key={index}
                   src={image}
                   alt={apartment.complexName}
-                  style={{ width: `${60 / images.length}% ` }}
+                  style={{ width: `${60 / images.length}%` }}
                   className="object-cover pointer-events-auto h-full rounded-lg aspect-square cursor-pointer hover:scale-110 transition-all"
                 />
               ))}
@@ -124,10 +139,17 @@ if (!apartment) return <div>Квартира не найдена</div>;
           )}
         </div>
       </div>
-      <div className=" flex flex-col w-2/6 px-10 py-10 gap-y-10 shadow-xl border rounded-3xl">
-        <div className="flex flex-row gap-x-5 items-end">
+     {(showModal || !isMobile) &&  (
+      
+         
+         
+            
+
+      <div className=" flex bg-white fixed bottom-5 flex-col md:w-2/6 z-50 px-10 py-10 gap-y-10 shadow-xl md:sticky md:top-32  border rounded-3xl">
+        <div className="flex flex-row gap-x-5 items-end relative">
           <p className="text-[2rem] font-evolventaBold leading-none">{Number(apartment.complexPrice)?.toLocaleString('ru-RU')} руб</p>
-          <p className="leading-none">{(Number(apartment.complexPrice) / Number(apartment.complexSqrt)).toFixed(1)} ₽/м<sup>2</sup></p>
+          <p className="">{(Number(apartment.complexPrice) / Number(apartment.complexSqrt)).toFixed(1)} ₽/м<sup>2</sup></p>
+          <button onClick={()=> setShowModal(false)} className="absolute top-0 hover:scale-110 transition-all active:scale-90 right-0 font-evolventaBold z-50 pointer-events-auto bg-black text-white block p-2 rounded-full md:hidden">Х</button>
         </div>
         <div className="flex gap-x-4 items-center">
           <p className="flex items-center">
@@ -172,6 +194,8 @@ if (!apartment) return <div>Квартира не найдена</div>;
         
 
       </div>
+      
+      )}
       {activeIndex !== null && createPortal(
         <div
         {...handlers}
@@ -221,7 +245,7 @@ if (!apartment) return <div>Квартира не найдена</div>;
             </div>
     </section>
     <section className="relative flex flex-col w-full z-20 bg-white px-10 md:px-60  pt-10">
-     <h1>Параметры</h1>
+     <h1 className="text-[3rem] ">Параметры</h1>
             <div className='py-5 grid grid-cols-1 md:grid-cols-3 md:w-3/5 gap-x-10 gap-y-8'>
 
              
@@ -350,7 +374,7 @@ if (!apartment) return <div>Квартира не найдена</div>;
             </div>
 
             <div className="py-10 md:w-3/5 ">
-              <h1 className="pb-10">Условия покупки</h1>
+              <h1 className="pb-10 text-[2rem] md:text-[3rem]">Условия покупки</h1>
               <div className="space-y-2 gap-y-2 flex flex-col">
                 <div className="flex items-end">
                   <span className="whitespace-nowrap">Рассрочка</span>

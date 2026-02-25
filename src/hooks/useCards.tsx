@@ -57,6 +57,6 @@ interface Apartment {
 export const useCardsData = () => {
   return useQuery<Card[]>({
     queryKey: ['cards'],
-    queryFn: () => fetch('http://localhost:3001/api/cards').then(res => res.json())
+    queryFn: () => fetch(`${import.meta.env.VITE_API_URL}/api/cards`).then(res => res.json())
   });
 };

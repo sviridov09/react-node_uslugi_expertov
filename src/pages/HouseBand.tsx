@@ -31,8 +31,8 @@ const HouseBand = () => {
 
   // Подготовка изображений для слайдера
   const images = Array.isArray(card.img)
-    ? card.img.map(img => `/src/assets/object/${img}`)
-    : card.img ? [`/src/assets/object/${card.img}`] : ['/placeholder.jpg'];
+    ? card.img.map(img => `/object/${img}`)
+    : card.img ? [`/object/${card.img}`] : ['/placeholder.jpg'];
 
   const apartments = card.apartments ?? [];
 
@@ -184,18 +184,18 @@ const HouseBand = () => {
 
       {apartments.length > 0 &&  (
         
-        <section className='relative flex flex-col w-full z-20 rounded-3xl pb-10 md:px-60'> 
-        <div className='flex flex-row justify-between w-2/3 py-10'>
+        <section className='relative flex flex-col w-full z-20 rounded-3xl pb-10 px-10 md:px-60'> 
+        <div className='flex flex-col md:flex-row justify-between md:w-2/3 py-10'>
           <h2>{ apartments.length} { apartments.length > 2 ? 'объектов' : 'объект'} в этом комплексе</h2>
           <button className='px-5 py-2 rounded-full bg-[#f2f4f7] hover:bg-[#acacac] transition-colors duration-300 hover:text-white active:scale-110'>Смотреть все</button>
         </div>
-        <ul className='w-2/3 '>
+        <ul className='md:w-2/3 '>
         {apartments.map((apt) => (
           
           <li 
           key={apt.id}
           onClick={() =>navigate(`/catalog/${transliterate(name || '')}/${transliterate(apt.complexName)}`)}
-          className='flex flex-row justify-between bg-[#f2f4f7] px-10 py-6 rounded-3xl cursor-pointer hover:bg-[#e2e2e2] transition-all'>
+          className='flex flex-row flex-wrap justify-between bg-[#f2f4f7] px-10 py-6 rounded-3xl cursor-pointer hover:bg-[#e2e2e2] transition-all'>
             <div>{apt.complexRooms}-к квартира</div>
             <div className='flex flex-row gap-x-5 text-[#8f8f8f]'>
               <div>{apt.complexSqrt}м<sup>2</sup></div>
